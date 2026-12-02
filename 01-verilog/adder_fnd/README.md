@@ -125,8 +125,6 @@ DP(소수점)는 항상 1(소등)입니다.
 ![4bit 보드 동작 확인](full_adder_fnd_board/full_adder_4bit_fnd_board.jpg)
 
 
-
-
 # 2. 8bit adder → FND
 
 ## 설계 목표
@@ -228,9 +226,10 @@ FND는 한 번에 한 자리씩 보여주기 때문에, **어떤 자리를 볼�
 4. 버튼을 바꿔 가며 `sel = 00 → 01 → 10 → 11`로 선택하면 FND에 **0 → 1 → 5 → 0** 이 차례로 표시됩니다.
 
 
-## 스케메틱
+## Schematic - 8bit
 ![8bit adder FND](./full_adder_8bit_fnd_schematic/full_adder_8bit_fnd_schematic.png)
-
+![8bit adder FND](./full_adder_8bit_fnd_schematic/full_adder_8bit_fnd_schematic2.png)!
+[8bit adder FND](./full_adder_8bit_fnd_schematic/full_adder_8bit_fnd_schematic3.png)
 ## 보드 동작 확인 (Basys3)
 
 스위치로 a, b를 입력하고 FND에 표시된 결과를 사진으로 확인했습니다. 버튼으로 표시할 자리를 바꿔 가며 **1의 자리 → 10의 자리 → 100의 자리 → 1000의 자리** 순서로 기록했습니다.
