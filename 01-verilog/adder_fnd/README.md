@@ -152,35 +152,13 @@ FND는 한 번에 한 자리씩 보여주기 때문에, **어떤 자리를 볼�
 
 → 버튼을 누르는 조합에 따라 **보여줄 숫자(MUX)** 와 **켜질 자리(디코더)** 가 함께 바뀝니다.
 
-## 전체 구조 (adder_fnd)
+## Schematic - 8bit
+![8bit adder FND](./full_adder_8bit_fnd_schematic/full_adder_8bit_fnd_schematic.png)
+![8bit adder FND](./full_adder_8bit_fnd_schematic/full_adder_8bit_fnd_schematic2.png)
+![8bit adder FND](./full_adder_8bit_fnd_schematic/full_adder_8bit_fnd_schematic3.png)
+## 보드 동작 확인 (Basys3)
 
-```
- a[7:0] ─┬ a[3:0] ┐   ┌────────────┐
- b[7:0] ─┤ b[3:0] ├──►│ FA4_2      │ S[3:0] ─────────┐
-         │        │   │ (Cin = 0)  │                  │
-         │        │   └─────┬──────┘                  │
-         │        │         │ C                       │  sum[8:0]
-         │ a[7:4] ┐   ┌─────▼──────┐                  ├──────────────┐
-         └ b[7:4] ├──►│ FA4_1      │ S[7:4] ─────────┤              │
-                  │   │ (Cin = C)  │ C (최종 캐리) ───┘              │
-                  │   └────────────┘                                 ▼
-                  │                                         ┌────────────────┐
-                  │                                         │ digit_splitter │
-                  │                                         └─┬──┬──┬──┬─────┘
-                  │                                      ds1  │  │  │  │ ds1000
-                  │                                     ds10──┘  │  │  └──┐ (각 4bit)
-                  │                                     ds100────┘  │     │
-                  │                                   ┌─────────────▼─────▼───┐
- {BtnL, BtnR} ──► sel[1:0] ─────────────────────────► │ MUX 4x1               │
-                  │                                   └──────────┬────────────┘
-                  │                                              │ bin[3:0]
-                  │                                         ┌────▼─────┐
-                  │                                         │   BCD    │──► fnd_font[7:0]
-                  │                                         └──────────┘
-                  └─────────────────────────────────► ┌────────────────┐
-                                                      │ decoder 2x4    │──► fnd_com[3:0]
-                                                      └────────────────┘
-```
+스위치로 a, b를 입력하고 FND에 표시된 결과를 사진으로 확인했습니다. 버튼으로 표시할 자리를 바꿔 가며 **1의 자리 → 10의 자리 → 100의 자리 → 1000의 자리** 순서로 기록했습니다.
 
 ## 모듈 설명
 
@@ -225,15 +203,6 @@ FND는 한 번에 한 자리씩 보여주기 때문에, **어떤 자리를 볼�
 3. digit_splitter: `ds1 = 0`, `ds10 = 1`, `ds100 = 5`, `ds1000 = 0`
 4. 버튼을 바꿔 가며 `sel = 00 → 01 → 10 → 11`로 선택하면 FND에 **0 → 1 → 5 → 0** 이 차례로 표시됩니다.
 
-
-## Schematic - 8bit
-![8bit adder FND](./full_adder_8bit_fnd_schematic/full_adder_8bit_fnd_schematic.png)
-![8bit adder FND](./full_adder_8bit_fnd_schematic/full_adder_8bit_fnd_schematic2.png)
-![8bit adder FND](./full_adder_8bit_fnd_schematic/full_adder_8bit_fnd_schematic3.png)
-## 보드 동작 확인 (Basys3)
-
-스위치로 a, b를 입력하고 FND에 표시된 결과를 사진으로 확인했습니다. 버튼으로 표시할 자리를 바꿔 가며 **1의 자리 → 10의 자리 → 100의 자리 → 1000의 자리** 순서로 기록했습니다.
-
 ### 테스트 결과 요약
 
 | # | 연산 | a (2진) | b (2진) | 기대값 | 1의 자리 | 10의 자리 | 100의 자리 | 1000의 자리 | 결과 |
@@ -247,11 +216,6 @@ FND는 한 번에 한 자리씩 보여주기 때문에, **어떤 자리를 볼�
 - **케이스 2·3**: 자리올림(9 + 1 → 10, 99 + 1 → 100)
 - **케이스 4**: 8bit 최상위 비트끼리의 덧셈 (128 + 128 → 9bit 결과 256)
 - **케이스 5**: 최댓값 (255 + 255 = 510)
-
-
-
-
-
 
 
 ## 보드 동작 확인 (Basys3) - 8bit
