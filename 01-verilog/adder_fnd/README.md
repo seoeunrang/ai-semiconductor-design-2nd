@@ -229,7 +229,7 @@ FND는 한 번에 한 자리씩 보여주기 때문에, **어떤 자리를 볼�
 
 
 ## 스케메틱
-![8bit adder FND](full_adder_full_adder_fnd_8bit_schematic/full_adder_8bit_fnd_schematic.png)
+![8bit adder FND](./full_adder_8bit_fnd_schematic/full_adder_8bit_fnd_schematic.png)
 
 ## 보드 동작 확인 (Basys3)
 
