@@ -19,7 +19,22 @@ AI 시스템반도체 설계 2기 교육과정에서 배운 내용과 실습 코
 | fifo | FIFO (작성 예정) |
 | ram | RAM (작성 예정) |
 | fsm | FSM (작성 예정) |
+| mini project(2인 1조) | stopwatch (작성 예정) |
 | uart | UART 송수신 (작성 예정) |
+| uart+fifo (개인 발표) | UART 송수신 (작성 예정) |
+| uart+stopwatch+sensor (4인 1조) | UART 송수신 (작성 예정) |
+
+### 02-systemverilog
+| 주제 | 설명 |
+|---|---|
+| fifo | FIFO (작성 예정) |
+| ram | RAM (작성 예정) |
+| fsm | FSM (작성 예정) |
+
+### 03-RISC-V
+| 주제 | 설명 |
+|---|---|
+
 
 ## 개발 환경
 - 언어: Verilog, SystemVerilog
