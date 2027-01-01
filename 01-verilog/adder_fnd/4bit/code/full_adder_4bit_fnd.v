@@ -5,7 +5,8 @@ module full_adder_4bit_fnd(
     input  [3:0] a,
     input  [3:0] b,
     output [7:0] fnd_font,
-    output [3:0] fnd_com
+    output [3:0] fnd_com,
+    output       led
     );
     
     wire [3:0] w_bin;
@@ -22,7 +23,7 @@ module full_adder_4bit_fnd(
     .b(b),
     .cin(1'b0),
     .s(w_bin),
-    .c(c)
+    .c(led)
 );
 endmodule
 
