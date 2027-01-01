@@ -94,18 +94,18 @@ DP(소수점)는 항상 1(소등)입니다.
 - 정의되지 않은 입력은 `default`에서 `8'hFF`(전체 소등)로 처리합니다.
 
 ### schematic - 4bit
-![full_adder_4bit_fnd_schematic](full_adder_4bit_fnd_schematic/full_adder_4bit_fnd_schematic.png)
+![full_adder_4bit_fnd_schematic](4bit/schematic/full_adder_4bit_fnd_schematic.png)
 
-![full_adder_4bit_fnd_bcd_schematic](full_adder_4bit_fnd_schematic/full_adder_4bit_fnd_bcd.png)
+![full_adder_4bit_fnd_bcd_schematic](4bit/schematic/full_adder_4bit_fnd_bcd.png)
 
 **시뮬레이션 1**
-![8bit Full Adder sim1](full_adder_4bit_fnd_sim/full_adder_4bit_fnd_sim.png)
+![4bit Full Adder sim1](4bit/sim/full_adder_4bit_fnd_sim.png)
 
 **시뮬레이션 2**
-![8bit Full Adder sim2](full_adder_4bit_fnd_sim/full_adder_4bit_fnd_sim2.png)
+![4bit Full Adder sim2](4bit/sim/full_adder_4bit_fnd_sim2.png)
 
 **시뮬레이션 3**
-![8bit Full Adder sim3](full_adder_4bit_fnd_sim/full_adder_4bit_fnd_sim3.png) 
+![4bit Full Adder sim3](4bit/sim/full_adder_4bit_fnd_sim3.png) 
 
 
 ## 보드 동작 확인 (Basys3) - 4bit
@@ -122,7 +122,7 @@ DP(소수점)는 항상 1(소등)입니다.
 - 합이 10 이상(14)이면 BCD 디코더가 **A~F(16진)** 로 표시합니다. (14 → `E`)
 - 오른쪽 첫째 자리만 켜지는 것은 `fnd_com = 4'b1110` 고정 때문입니다.
 
-![4bit 보드 동작 확인](full_adder_fnd_board/full_adder_4bit_fnd_board.jpg)
+![4bit 보드 동작 확인](board/full_adder_4bit_fnd_board.jpg)
 
 
 # 2. 8bit adder → FND
@@ -153,9 +153,9 @@ FND는 한 번에 한 자리씩 보여주기 때문에, **어떤 자리를 볼�
 → 버튼을 누르는 조합에 따라 **보여줄 숫자(MUX)** 와 **켜질 자리(디코더)** 가 함께 바뀝니다.
 
 ## Schematic - 8bit
-![8bit adder FND](./full_adder_8bit_fnd_schematic/full_adder_8bit_fnd_schematic.png)
-![8bit adder FND](./full_adder_8bit_fnd_schematic/full_adder_8bit_fnd_schematic2.png)
-![8bit adder FND](./full_adder_8bit_fnd_schematic/full_adder_8bit_fnd_schematic3.png)
+![8bit adder FND](8bit/schematic/full_adder_8bit_fnd_schematic.png)
+![8bit adder FND](8bit/schematic/full_adder_8bit_fnd_schematic2.png)
+![8bit adder FND](8bit/schematic/full_adder_8bit_fnd_schematic3.png)
 ## 보드 동작 확인 (Basys3)
 
 스위치로 a, b를 입력하고 FND에 표시된 결과를 사진으로 확인했습니다. 버튼으로 표시할 자리를 바꿔 가며 **1의 자리 → 10의 자리 → 100의 자리 → 1000의 자리** 순서로 기록했습니다.
@@ -221,19 +221,19 @@ FND는 한 번에 한 자리씩 보여주기 때문에, **어떤 자리를 볼�
 ## 보드 동작 확인 (Basys3) - 8bit
 
 #### 1. 0 + 0 = 0
-![0 + 0](full_adder_fnd_board/case1_0plus0.jpg)
+![0 + 0](board/case1_0plus0.jpg)
 
 #### 2. 9 + 1 = 10
-![9 + 1](full_adder_fnd_board/case2_9plus1.jpg)
+![9 + 1](board/case2_9plus1.jpg)
 
 #### 3. 99 + 1 = 100
-![99 + 1](full_adder_fnd_board/case3_99plus1.jpg)
+![99 + 1](board/case3_99plus1.jpg)
 
 #### 4. 128 + 128 = 256
-![128 + 128](full_adder_fnd_board/case4_128plus128.jpg)
+![128 + 128](board/case4_128plus128.jpg)
 
 #### 5. 255 + 255 = 510
-![255 + 255](full_adder_fnd_board/case5_255plus255.jpg)
+![255 + 255](board/case5_255plus255.jpg)
 
 
 
