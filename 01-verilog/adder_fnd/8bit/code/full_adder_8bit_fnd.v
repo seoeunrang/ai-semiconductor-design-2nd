@@ -2,41 +2,39 @@
 
 
 module full_adder_8bit_fnd(
-    input        clk,
-    input        rst,
-    input  [7:0] a,
-    input  [7:0] b,
-    //input  [1:0] ds_sel,
-    output [7:0] fnd_font,
-    output [3:0] fnd_com
+    input clk,
+    input reset,
+    input [7:0] a,
+    input [7:0] b,
+    input [1:0] ds_sel,
+    output [3:0] fnd_com,
+    output [7:0] fnd_font
 
-    );
-    
+);
+
     wire [7:0] w_s;
     wire w_c;
 
 
-
-full_adder_8bit U_FA_8BIT(
+    full_adder_8bit U_FULL_ADDER_8BIT (
         .a(a),
         .b(b),
         .s(w_s),
         .c(w_c)
-);
+    );
 
     fnd_controller U_fnd_controller (
         .clk(clk),
         .reset(reset),
-        //.ds_sel(ds_sel),
+        .ds_sel(ds_sel),
         .fnd_data({w_c, w_s}),
         .fnd_com(fnd_com),
         .fnd_font(fnd_font)
 
     );
 
+
 endmodule
-
-
 
 module full_adder_8bit(
     input  [7:0] a,
@@ -75,10 +73,12 @@ module full_adder_4bit(
 
 );
 
+    wire w_c1, w_c2, w_c3;
+
 full_adder U_FA(
     .a(a[0]),
     .b(b[0]),
-    .cin(1'b0),
+    .cin(cin),
     .s(s[0]),
     .c(w_c1)
 );
