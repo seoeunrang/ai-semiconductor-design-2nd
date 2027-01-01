@@ -159,6 +159,20 @@ FND는 한 번에 한 자리씩 보여주기 때문에, **어떤 자리를 볼�
 ![8bit adder FND](8bit/schematic/full_adder_8bit_fnd_schematic3.png)
 ![8bit adder FND](8bit/schematic/full_adder_8bit_fnd_schematic4.png)
 
+## 시뮬레이션 - 8bit
+
+a, b에 0 ~ 255를 모두 넣어 합(`fnd_data`)이 자리별 숫자(`w_ds1000`, `w_ds100`, `w_ds10`, `w_ds1`)로 나뉘는지 확인했습니다.
+`ds_sel`은 `2'b00`으로 고정했으므로 `fnd_com`은 `e`(`1110`), `fnd_font`에는 1의 자리 패턴이 나옵니다.
+
+**시뮬레이션 1**: a = 0일 때, 합이 10 늘어날 때마다 10의 자리가 1씩 증가
+![8bit adder FND sim1](8bit/sim/full_adder_8bit_fnd_sim.png)
+
+**시뮬레이션 2**: 99 + 1 = 100에서 100의 자리로 자리올림
+![8bit adder FND sim2](8bit/sim/full_adder_8bit_fnd_sim2.png)
+
+**시뮬레이션 3**: 최댓값 255 + 255 = 510 → `0`, `5`, `1`, `0`
+![8bit adder FND sim3](8bit/sim/full_adder_8bit_fnd_sim3.png)
+
 ## 모듈 설명
 
 ### 8bit 가산기 (FA4 × 2)
