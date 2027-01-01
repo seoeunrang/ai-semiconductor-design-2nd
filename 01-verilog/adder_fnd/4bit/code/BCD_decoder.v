@@ -4,7 +4,7 @@
 
 module BCD_decoder(
     input      [3:0]  bin,
-    output reg [15:0] fnd_font
+    output reg [7:0] fnd_font
 
     );
 
