@@ -98,13 +98,13 @@ DP(소수점)는 항상 1(소등)입니다.
 
 ![full_adder_4bit_fnd_bcd_schematic](4bit/schematic/full_adder_4bit_fnd_bcd.png)
 
-**시뮬레이션 1**
+**시뮬레이션 1**: a = 0, 1일 때. 1 + 15 = 16에서 캐리가 발생해 `led`가 켜지고 FND는 `0`(`c0`)
 ![4bit Full Adder sim1](4bit/sim/full_adder_4bit_fnd_sim.png)
 
-**시뮬레이션 2**
+**시뮬레이션 2**: a = 3 ~ 6일 때. 합이 16 이상인 구간에서만 `led`가 켜짐
 ![4bit Full Adder sim2](4bit/sim/full_adder_4bit_fnd_sim2.png)
 
-**시뮬레이션 3**
+**시뮬레이션 3**: 전체 구간. a가 커질수록 `led`가 켜지는 구간이 길어짐
 ![4bit Full Adder sim3](4bit/sim/full_adder_4bit_fnd_sim3.png) 
 
 
@@ -181,7 +181,7 @@ a, b에 0 ~ 255를 모두 넣어 합(`fnd_data`)이 자리별 숫자(`w_ds1000`,
 - 최종 결과는 `{C, S[7:0]}` 9bit (0 ~ 510)
 
 ### digit_splitter
-9bit 결과(`bin`)를 10진수 각 자리로 분리해 4개의 출력(각 4bit)으로 내보냅니다.
+9bit 결과(`dsin`)를 10진수 각 자리로 분리해 4개의 출력(각 4bit)으로 내보냅니다.
 
 | 출력 | 의미 | 510일 때 |
 |---|---|:-:|
