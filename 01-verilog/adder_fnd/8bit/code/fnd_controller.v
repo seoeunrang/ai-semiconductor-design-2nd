@@ -153,7 +153,7 @@ module digit_splitter (
     output [3:0] ds1,    // digit 1의 자리
     output [3:0] ds10,   // digit 10의자리
     output [3:0] ds100,  // digit 100의자리
-    output [3:0] ds1000  // digit 100의자리
+    output [3:0] ds1000  // digit 1000의자리
 
 );
 
